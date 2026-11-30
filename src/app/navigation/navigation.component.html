@@ -1,8 +1,29 @@
-<div class="navigation-container" [ngClass]="{'show' : isEnabled && shouldShow, 'hide': !isEnabled }"
-    (mouseover)="shouldShow" (mouseleave)="shouldShow = false">
-    <a [ngClass]="link.isSelected ? 'active' : ''" [href]="link.path" *ngFor="let link of links"
-        (click)="selectedLink(link)">
+<!-- Desktop: a fixed glass pill, top right. The highlight slides between links in --nav-ms, the same time the page takes to scroll. -->
+<nav class="pill glass" aria-label="Sections">
+    <span class="indicator" aria-hidden="true" [class.visible]="indicator.visible"
+        [style.width.px]="indicator.width" [style.transform]="'translateX(' + indicator.left + 'px)'"></span>
+    <a #pillLink href="#" *ngFor="let link of links" [class.active]="active === link.section"
+        [attr.aria-current]="active === link.section ? 'true' : null" (click)="select(link, $event)"
+        [attr.aria-label]="link.text" [title]="link.text">
         <mat-icon>{{link.icon}}</mat-icon>
-        <!-- <div class="text" *ngIf="shouldShow">{{link.text}}</div> -->
+        <span class="text">{{link.text}}</span>
     </a>
+</nav>
+
+<!-- Mobile: two-line hamburger that morphs into a cross, opening a full-screen glass menu. -->
+<button type="button" class="hamburger glass" [class.open]="menuOpen" (click)="setMenu(!menuOpen)"
+    [attr.aria-expanded]="menuOpen" aria-controls="mobile-menu" [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'">
+    <span class="bar top"></span>
+    <span class="bar bottom"></span>
+</button>
+
+<div id="mobile-menu" class="overlay" [class.open]="menuOpen" [attr.aria-hidden]="!menuOpen">
+    <nav aria-label="Sections">
+        <a href="#" *ngFor="let link of links; let i = index" [class.active]="active === link.section"
+            [style.transition-delay]="menuOpen ? (80 + i * 50) + 'ms' : '0ms'"
+            [attr.tabindex]="menuOpen ? null : -1" (click)="select(link, $event)">
+            <mat-icon>{{link.icon}}</mat-icon>
+            <span>{{link.text}}</span>
+        </a>
+    </nav>
 </div>

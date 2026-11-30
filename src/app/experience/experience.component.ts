@@ -33,7 +33,7 @@ export class ExperienceComponent implements OnInit {
     },
     {
       "company": "ScrollRight",
-      "role": "Software Enginner",
+      "role": "Software Engineer",
       "period": {
         "start": {
           "day": 1,
@@ -54,7 +54,7 @@ export class ExperienceComponent implements OnInit {
     },
     {
       "company": "PlexusMD",
-      "role": "Intern Software Enginner",
+      "role": "Intern Software Engineer",
       "period": {
         "start": {
           "day": 1,

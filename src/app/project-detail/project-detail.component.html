@@ -1,0 +1,115 @@
+<div class="project-page" *ngIf="project as p">
+    <a class="back glass-btn muted" href="#" (click)="$event.preventDefault(); backToWork()">
+        <mat-icon class="open-in-new">arrow_back</mat-icon> All projects
+    </a>
+
+    <div class="heading">
+        <img class="logo" *ngIf="p.logo; else monogram" [src]="p.logo" alt="">
+        <ng-template #monogram><span class="logo monogram" aria-hidden="true">{{p.title.charAt(0)}}</span></ng-template>
+        <h1><span class="green">{{p.title}}</span></h1>
+    </div>
+
+    <div class="gray">{{p.isClientProject ? 'Project done as an employee' : 'Personal Project'}}</div>
+    <p class="description lead">{{p.description}}</p>
+
+    <div class="link" *ngIf="p.link || p.secondaryLink">
+        <a [href]="p.link" target="_blank" rel="noopener" class="no-underline" *ngIf="p.link">
+            {{p.linkText || 'Open'}}
+            <mat-icon class="open-in-new">{{p.linkIcon || 'open_in_new'}}</mat-icon></a>
+        <a *ngIf="p.secondaryLink as l" [href]="l.url" target="_blank" rel="noopener" class="no-underline">
+            {{l.text}}
+            <mat-icon class="open-in-new">{{l.icon}}</mat-icon></a>
+    </div>
+
+    <section class="carousel" *ngIf="images.length" aria-label="Screenshots">
+        <div class="track" #track (scroll)="updateArrows()">
+            <button type="button" class="shot" *ngFor="let src of images; let i = index"
+                (click)="openViewer(i)" [attr.aria-label]="'Open screenshot ' + (i + 1) + ' of ' + images.length">
+                <img [src]="src" [alt]="p.title + ' screenshot ' + (i + 1)" [attr.loading]="i < 2 ? null : 'lazy'"
+                    (load)="updateArrows()">
+            </button>
+        </div>
+        <button type="button" class="arrow back-arrow" *ngIf="canScrollBack" (click)="scroll(-1)"
+            aria-label="Previous screenshots">
+            <mat-icon>chevron_left</mat-icon>
+        </button>
+        <button type="button" class="arrow forward-arrow" *ngIf="canScrollForward" (click)="scroll(1)"
+            aria-label="More screenshots">
+            <mat-icon>chevron_right</mat-icon>
+        </button>
+    </section>
+
+    <div class="grid">
+        <div class="column main">
+            <section class="card">
+                <h2 class="green">Overview</h2>
+                <div class="description">{{p.detailedDescription}}</div>
+                <div class="warning gray" *ngIf="p.warning">{{p.warning}}</div>
+            </section>
+
+            <section class="card" *ngIf="p.features.length">
+                <h2 class="green">Features</h2>
+                <ul class="description list">
+                    <li *ngFor="let feature of p.features">{{feature}}</li>
+                </ul>
+            </section>
+
+            <section class="card" *ngIf="p.install?.length">
+                <h2 class="green">Install</h2>
+                <ol class="description list">
+                    <li *ngFor="let step of p.install">{{step}}</li>
+                </ol>
+            </section>
+        </div>
+
+        <div class="column side">
+            <section class="card">
+                <h2 class="green">Details</h2>
+                <dl class="facts">
+                    <ng-container *ngFor="let fact of p.facts">
+                        <dt class="gray">{{fact.label}}</dt>
+                        <dd class="description">{{fact.value}}</dd>
+                    </ng-container>
+                </dl>
+            </section>
+
+            <section class="card">
+                <h2 class="green">Built with</h2>
+                <div class="tech">
+                    <div class="tech-item" *ngFor="let tech of p.stack">
+                        <app-tech-icon [name]="tech" [size]="25"></app-tech-icon>
+                        <span class="tech-name">{{tech}}</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <nav class="pager">
+        <a *ngIf="previous" [routerLink]="['/projects', previous.slug]" class="glass-btn">
+            <mat-icon class="open-in-new">arrow_back</mat-icon> {{previous.title}}
+        </a>
+        <span></span>
+        <a *ngIf="next" [routerLink]="['/projects', next.slug]" class="glass-btn">
+            {{next.title}} <mat-icon class="open-in-new">arrow_forward</mat-icon>
+        </a>
+    </nav>
+
+    <div class="viewer" *ngIf="viewerIndex !== null" role="dialog" aria-modal="true"
+        [attr.aria-label]="p.title + ' screenshots'" (click)="closeViewer()">
+        <button type="button" class="viewer-close" (click)="closeViewer()" aria-label="Close">
+            <mat-icon>close</mat-icon>
+        </button>
+        <button type="button" class="arrow back-arrow" *ngIf="images.length > 1"
+            (click)="$event.stopPropagation(); step(-1)" aria-label="Previous screenshot">
+            <mat-icon>chevron_left</mat-icon>
+        </button>
+        <img [src]="images[viewerIndex]" [alt]="p.title + ' screenshot ' + (viewerIndex + 1)"
+            (click)="$event.stopPropagation()">
+        <button type="button" class="arrow forward-arrow" *ngIf="images.length > 1"
+            (click)="$event.stopPropagation(); step(1)" aria-label="Next screenshot">
+            <mat-icon>chevron_right</mat-icon>
+        </button>
+        <div class="viewer-count gray" *ngIf="images.length > 1">{{viewerIndex + 1}} / {{images.length}}</div>
+    </div>
+</div>

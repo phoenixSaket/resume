@@ -12,7 +12,9 @@ import { ExperienceComponent } from './experience/experience.component';
 import { WorkComponent } from './work/work.component';
 import { EducationComponent } from './education/education.component';
 import { ContactComponent } from './contact/contact.component';
-import { HttpClientModule } from '@angular/common/http';
+import { TechIconComponent } from './shared/tech-icon.component';
+import { MainPageComponent } from './main-page/main-page.component';
+import { ProjectDetailComponent } from './project-detail/project-detail.component';
 
 @NgModule({
   declarations: [
@@ -24,10 +26,12 @@ import { HttpClientModule } from '@angular/common/http';
     WorkComponent,
     EducationComponent,
     ContactComponent,
+    TechIconComponent,
+    MainPageComponent,
+    ProjectDetailComponent,
   ],
   imports: [
     BrowserModule,
-    HttpClientModule,
     AppRoutingModule,
     BrowserAnimationsModule,
     MatIconModule
