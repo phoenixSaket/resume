@@ -5,88 +5,95 @@
     color: var(--text-light);
 }
 
+// Bento grid: large tiles are 2x2, wide tiles 2x1, the rest 1x1 (sizes set in work.component.ts).
 .projects {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: row dense;
     gap: 20px;
-    min-height: 100%;
-    transition-duration: 30000ms;
 }
-
-.gray {
-    color: var(--text-dark);
-    font-style: italic;
-}
-
-.project-details-container {
-    display: flex;
-    height: max-content;
-}
-
-.details {
-    width: 100%;
-    max-width: 660px;
-    padding: 10px;
-    border-radius: 5px;
-    border: 2px solid var(--text-dark);
-    box-shadow: 2px 2px 6px 0px #2AE98B42;
-    cursor: pointer;
-    position: relative;
-    padding-bottom: 50px;
-    transition: all 500ms ease-in-out;
-}
-
-.details:hover {
-    border: 2px solid var(--accent);
-    box-shadow: 2px 2px 6px 0px #2AE98B42;
-
-    img {
-        filter: opacity(1) blur(0px) !important;
-        transform: scale(1.05);
-    }
-
-    svg {
-        opacity: 1;
-    }
-}
-
 
 .project {
-    position: relative;
+    display: flex;
     flex-direction: column;
-    max-width: 320px;
-    width: 100%;
-    padding: 0 10px 50px;
+    min-width: 0;
+    padding: 0 15px 15px;
     border-radius: 5px;
     border: 2px solid var(--text-dark);
     box-shadow: 2px 2px 6px 0px #2AE98B42;
     cursor: pointer;
-    position: relative;
+    overflow: hidden;
     transition: all 500ms ease-in-out;
 
+    &.large {
+        grid-column: span 2;
+        grid-row: span 2;
+
+        .description-container {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 320px;
+        }
+    }
+
+    &.wide {
+        grid-column: span 2;
+    }
 }
 
 .project:hover {
-    border: 2px solid var(--accent);
-    box-shadow: 2px 2px 6px 0px #2AE98B42;
-    transition: all 500ms ease-in-out;
+    border-color: var(--accent);
 
-    .description {
-        color: var(--accent-text);
-    }
-
+    .description,
     .gray {
         color: var(--accent-text);
     }
 
-    svg {
+    .tech-item {
         opacity: 1;
+    }
+
+    img {
+        filter: opacity(1) blur(0px);
+        transform: scale(1.03);
     }
 }
 
 .title {
-    height: 65px;
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    h2 {
+        margin: 16px 0;
+    }
+
+    // App icon left of the name; never dimmed like the screenshots.
+    .logo {
+        flex: 0 0 auto;
+        width: 36px;
+        height: 36px;
+        max-width: none;
+        border-radius: 9px;
+        object-fit: contain;
+        filter: none !important;
+        transform: none !important;
+    }
+
+    .monogram {
+        font-size: 20px;
+    }
+
+    .title-link {
+        display: inline;
+        color: inherit;
+        text-decoration: none;
+    }
 }
 
 .gray {
@@ -96,49 +103,57 @@
     margin-bottom: 20px;
 }
 
-.warning {
-    margin: 20px 0;
-    font-size: 14px;
-}
-
 .description-container {
     display: flex;
-    gap: 5px;
+    gap: 15px;
     width: 100%;
-    align-items: center;
+    align-items: flex-start;
+}
+
+.details-inner {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .description {
     color: var(--accent-text);
+    line-height: 150%;
 }
 
 .image-container {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex: 0 0 auto;
+    overflow: hidden;
+    border-radius: 5px;
 }
 
 img {
+    display: block;
+    width: auto;
     height: auto;
-    width: 100%;
-    min-width: 200px;
-    max-width: 200px;
-    filter: opacity(0.2) blur(1px);
+    max-width: 180px;
+    max-height: 200px;
+    object-fit: contain;
+    filter: opacity(0.4) blur(1px);
     transition-duration: 200ms;
 }
 
 .tech-and-link {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    position: absolute;
-    bottom: 10px;
-    width: calc(100% - 20px);
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 20px;
+    width: 100%;
 }
 
 .link {
     display: flex;
-    gap: 20px;
+    margin-left: auto;
 }
 
 a {
@@ -152,115 +167,55 @@ a {
     display: flex;
     align-items: center;
     font-size: 16px;
+    width: 16px;
+    height: 16px;
 }
 
 a.no-underline {
     text-decoration: none;
 }
 
-
 .tech {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
-svg {
-    width: 25px;
-    height: 25px;
+.tech-item {
     opacity: 0.5;
-
+    transition-duration: 200ms;
 }
 
-.svg-green-fill {
-    fill: var(--accent);
+@media (max-width: 1100px) {
+    .projects {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project.large {
+        grid-row: span 1;
+    }
 }
 
-.svg-green-stroke {
-    stroke: var(--accent);
-}
-
-@media (max-width: 768px)  {
-    .project {
-        max-width: unset;
-        width: 100%;
-        padding: 0 10px 50px;
-        border-radius: 5px;
-        border: 2px solid var(--text-dark);
-        box-shadow: 2px 2px 6px 0px #2AE98B42;
-        transition: all 200ms ease-in-out;
-    }
-    
-    .project:hover {
-        border: 2px solid var(--accent);
-        box-shadow: 2px 2px 6px 0px #2AE98B42;
-        transition: all 200ms ease-in-out;
-    
-        .description {
-            color: var(--accent-text);
-        }
-    
-        .gray {
-            color: var(--accent-text);
-        }
-    
-        svg {
-            opacity: 1;
-        }
+@media (max-width: 768px) {
+    .projects {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .image-container {
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+    .project.large,
+    .project.wide {
+        grid-column: span 1;
     }
 
-    .details {
-        transition: all 200ms ease-in-out;
-        img {
-            filter: opacity(0.1) blur(1px) !important;
-            transform: scale(1.2);
-        }
+    .project.wide .description-container {
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .details:hover {
-        border: 2px solid var(--accent);
-        box-shadow: 2px 2px 6px 0px #2AE98B42;
-        overflow: hidden;
-    
-        
-    
-        svg {
-            opacity: 1;
-        }
-
-        .image-container {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 100%;
-            height: max-content;
-            display: flex;
-            justify-content: flex-end;
-            opacity: 0.5;
-            transition: all 200ms ease-in-out;
-            overflow: hidden;
-    
-            img {
-                filter: opacity(0.2) blur(1px);
-                width: auto;
-                height: 100px;
-                min-width: unset;
-                max-width: unset;
-            }
-        }
-
-        
+    // Screenshots only; the title logo keeps its own size and position.
+    .project .image-container img {
+        max-width: 100%;
+        max-height: 240px;
+        margin: 0 auto;
     }
 }

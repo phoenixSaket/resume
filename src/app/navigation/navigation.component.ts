@@ -1,54 +1,73 @@
-import { Component } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { AfterViewInit, Component, ElementRef, HostListener, OnDestroy, QueryList, ViewChildren } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { Section, SectionScrollService } from '../shared/section-scroll.service';
+
+interface NavLink {
+  section: Section;
+  text: string;
+  icon: string;
+}
 
 @Component({
   selector: 'app-navigation',
   templateUrl: './navigation.component.html',
   styleUrls: ['./navigation.component.scss']
 })
-export class NavigationComponent {
-
-  public shouldShow: boolean = true;
-  public isEnabled: boolean = false;
-  public isMobile: boolean = false;
-  onChange: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-
-  constructor() {
-    this.isMobile = window.innerWidth < 768;
-
-    document.addEventListener('scroll', (_event: Event) => {
-      this.isEnabled = this.isMobile || window.scrollY < 100;
-      this.onChange.next(this.isEnabled);
-    });
-
-    this.isEnabled = this.isMobile;
-
-  }
-
-  ngOnInit() {
-    this.onChange.subscribe((isEnabled: boolean) => {
-      if (!isEnabled) {
-        this.links.map(link => link.isSelected = false);
-      } else {
-        this.links.map(link => { if (link.icon === 'home') link.isSelected = true });
-      }
-    });
-  }
-
-  public links = [
-    { icon: 'home', text: 'Home', path: '#', isSelected: false },
-    { icon: 'person', text: 'About', path: '#about', isSelected: false },
-    { icon: 'business_center', text: 'Work', path: '#work', isSelected: false },
-    { icon: 'laptop_mac', text: 'Experience', path: '#experience', isSelected: false },
-    { icon: 'school', text: 'Education', path: '#education', isSelected: false },
-    { icon: 'email', text: 'Contact', path: '#contact', isSelected: false }
+export class NavigationComponent implements AfterViewInit, OnDestroy {
+  public readonly links: NavLink[] = [
+    { section: 'home', text: 'Home', icon: 'home' },
+    { section: 'about', text: 'About', icon: 'person' },
+    { section: 'work', text: 'Work', icon: 'business_center' },
+    { section: 'experience', text: 'Experience', icon: 'laptop_mac' },
+    { section: 'education', text: 'Education', icon: 'school' },
+    { section: 'contact', text: 'Contact', icon: 'email' },
   ];
 
+  public active: Section | null = 'home';
+  public menuOpen = false;
+  /** Position of the sliding glass highlight behind the active link (desktop pill). */
+  public indicator = { left: 0, width: 0, visible: false };
 
-  selectedLink(link: any) {
-    this.links.forEach(element => {
-      element.isSelected = false;
+  @ViewChildren('pillLink') private pillLinks!: QueryList<ElementRef<HTMLElement>>;
+  private sub?: Subscription;
+
+  constructor(private scroll: SectionScrollService) { }
+
+  ngAfterViewInit() {
+    this.sub = this.scroll.active$.subscribe(section => {
+      this.active = section;
+      // Measure after the active class (and its label) has rendered.
+      setTimeout(() => this.moveIndicator());
     });
-    link.isSelected = true;
-  };
+  }
+
+  @HostListener('window:resize')
+  moveIndicator() {
+    const i = this.links.findIndex(l => l.section === this.active);
+    const el = i >= 0 ? this.pillLinks?.get(i)?.nativeElement : undefined;
+    this.indicator = el
+      ? { left: el.offsetLeft, width: el.offsetWidth, visible: true }
+      : { ...this.indicator, visible: false };
+  }
+
+  select(link: NavLink, event: Event) {
+    event.preventDefault();
+    this.setMenu(false);
+    this.scroll.go(link.section);
+  }
+
+  setMenu(open: boolean) {
+    this.menuOpen = open;
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  @HostListener('document:keydown.escape')
+  closeMenu() {
+    if (this.menuOpen) this.setMenu(false);
+  }
+
+  ngOnDestroy() {
+    this.sub?.unsubscribe();
+    document.body.style.overflow = '';
+  }
 }
