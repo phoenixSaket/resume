@@ -9,6 +9,17 @@
     justify-content: flex-start;
     align-items: flex-start;
     gap: 120px;
+
+    // Phones: keep the heading clear of the menu button and the QR close to it.
+    @media screen and (max-width: 768px) {
+        gap: 40px;
+
+        h1 {
+            font-size: 34px;
+            letter-spacing: 3px;
+            max-width: calc(100% - 70px);
+        }
+    }
 }
 
 .container {
