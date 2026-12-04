@@ -124,7 +124,7 @@
         height: 200px;
         border-radius: 20px;
         opacity: 0.1;
-        transition-duration: 200ms;
+        transition: opacity 200ms ease, filter 200ms ease;
         filter: blur(1px);
         z-index: -1;
 

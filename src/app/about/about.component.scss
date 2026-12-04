@@ -47,13 +47,13 @@
 
     .svg-green-fill {
         fill: var(--accent);
-        transition-duration: 200ms;
+        transition: opacity 200ms ease;
         opacity: 0.5;
     }
 
     .svg-green-stroke {
         stroke: var(--accent);
-        transition-duration: 200ms;
+        transition: opacity 200ms ease;
         opacity: 0.5;
     }
 
@@ -69,11 +69,11 @@
         svg {
             width: 35px;
             height: 35px;
-            transition-duration: 200ms;
+            transition: opacity 200ms ease;
         }
 
         .icon {
-            transition-duration: 200ms;
+            transition: opacity 200ms ease, transform 200ms ease;
         }
     }
 
@@ -109,7 +109,7 @@
 text {
     opacity: 0.05;
     cursor: pointer;
-    transition-duration: 200ms;
+    transition: opacity 200ms ease, fill 200ms ease, filter 200ms ease;
     filter: grayscale(75%) blur(1px);
 }
 
@@ -122,7 +122,7 @@ text {
         opacity: 0.05;
         fill: var(--text-light);
         filter: grayscale(100%) blur(2px);
-        transition-duration: 200ms;
+        transition: opacity 200ms ease, fill 200ms ease, filter 200ms ease;
 
         &.selected {
             opacity: 1;
@@ -138,7 +138,7 @@ text {
     text {
         opacity: 0.05;
         cursor: pointer;
-        transition-duration: 200ms;
+        transition: opacity 200ms ease, fill 200ms ease, filter 200ms ease;
         filter: grayscale(75%) blur(1px);
     }
 
@@ -182,7 +182,7 @@ text {
             opacity: 0.025;
             fill: var(--text-light);
             filter: grayscale(100%) blur(2px);
-            transition-duration: 200ms;
+            transition: opacity 200ms ease, fill 200ms ease, filter 200ms ease;
 
             &.selected {
                 opacity: 0.8;

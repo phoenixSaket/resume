@@ -1,6 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 
-@import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+@import './fonts';
 
 * {
     font-family: 'Cabin', sans-serif;
@@ -21,6 +21,7 @@
 }
 
 :root {
+    --mdc-typography-font-family: 'Cabin', sans-serif;
     --bg: #0A1817;
     --accent: #2AE98B;
     --accent-text: #699c84;
@@ -37,6 +38,9 @@
     /* One timing for page scroll and menu motion; AppComponent sets these from section-scroll.service.ts. */
     --nav-ms: 700ms;
     --nav-ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+    /* Hover and press feedback: strong ease-out so the response starts at once. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html, body { height: 100%; }
@@ -82,7 +86,7 @@ h1 {
     box-shadow: var(--glass-shadow);
     backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
-    transition: color var(--nav-ms) var(--nav-ease), transform var(--nav-ms) var(--nav-ease), border-color 300ms ease-in-out, background 300ms ease-in-out;
+    transition: color 200ms var(--ease-out), transform 160ms var(--ease-out), border-color 200ms var(--ease-out), background 200ms var(--ease-out);
 
     mat-icon,
     svg {

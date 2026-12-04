@@ -75,7 +75,7 @@
     box-shadow: var(--glass-shadow);
     backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
-    transition: transform var(--nav-ms) var(--nav-ease), border-color 300ms ease-in-out;
+    transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
 
     svg {
         width: 72px;

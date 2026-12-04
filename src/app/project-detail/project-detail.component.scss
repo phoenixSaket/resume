@@ -1,4 +1,4 @@
-// Same tokens and card treatment as the Work section (work.component.scss).
+// Minimal: no boxes or borders; hierarchy comes from spacing and type.
 :host {
     display: block;
     width: 100%;
@@ -104,33 +104,28 @@ a.no-underline {
 .grid {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 20px;
+    gap: 20px 60px;
     align-items: start;
 }
 
 .column {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 28px;
 }
 
 .card {
-    padding: 0 15px 15px;
-    border-radius: 5px;
-    border: 2px solid var(--text-dark);
-    box-shadow: 2px 2px 6px 0px #2AE98B42;
-    transition: all 500ms ease-in-out;
+    padding: 0 0 8px;
 
-    &:hover {
-        border-color: var(--accent);
+    h2 {
+        font-size: 14px;
+        font-weight: 400;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
 
-        img {
-            filter: opacity(1) blur(0px);
-        }
-
-        .tech-item {
-            opacity: 1;
-        }
+    .tech-item {
+        opacity: 1;
     }
 }
 
@@ -173,31 +168,28 @@ a.no-underline {
     flex: 0 0 auto;
     height: 320px;
     padding: 0;
-    border: 2px solid var(--text-dark);
-    border-radius: 8px;
+    border: none;
+    border-radius: 12px;
     background: none;
     overflow: hidden;
     cursor: zoom-in;
     scroll-snap-align: start;
-    box-shadow: 2px 2px 6px 0px #2AE98B42;
-    transition: border-color 300ms ease-in-out;
 
     img {
         display: block;
         height: 100%;
         width: auto;
         filter: opacity(0.75);
-        transition-duration: 200ms;
+        transition: filter 200ms ease;
     }
 
-    &:hover,
-    &:focus-visible {
-        border-color: var(--accent);
-        outline: none;
+    &:hover img {
+        filter: opacity(1);
+    }
 
-        img {
-            filter: opacity(1);
-        }
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
     }
 }
 
@@ -217,7 +209,7 @@ a.no-underline {
     cursor: pointer;
     opacity: 0;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-    transition: opacity 200ms ease-in-out;
+    transition: opacity 200ms var(--ease-out);
     z-index: 1;
 
     &:focus-visible {
@@ -307,7 +299,7 @@ a.no-underline {
     align-items: center;
     gap: 8px;
     opacity: 0.5;
-    transition-duration: 200ms;
+    transition: opacity 200ms ease;
 }
 
 .tech-name {

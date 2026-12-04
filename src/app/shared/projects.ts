@@ -302,7 +302,7 @@ export const PROJECTS: Project[] = [
     link: 'https://github.com/phoenixSaket/analyzer', linkText: 'GitHub', linkIcon: 'code',
     secondaryLink: { url: 'https://phoenixsaket.github.io/analyzer/', text: 'Live demo', icon: 'open_in_new' },
     stack: ['Angular', 'NodeJS', 'Express'],
-    isClientProject: false, image: IMG + 'analyzer-home.png', warning: 'The live demo\'s backend runs on a free server, so the first load can take a minute.',
+    isClientProject: false, image: IMG + 'analyzer-home.png', warning: '',
     gallery: [IMG + 'analyzer-home-mobile.png', IMG + 'analyzer-add-app-search.png', IMG + 'analyzer-apps-actions.png', IMG + 'analyzer-apps-mobile.png', IMG + 'analyzer.png'],
     features: [
       'Add, compare and delete any app from Google Play or the Apple App Store',
@@ -327,7 +327,7 @@ export const PROJECTS: Project[] = [
     link: 'https://github.com/phoenixSaket/reviews', linkText: 'GitHub', linkIcon: 'code',
     secondaryLink: { url: 'https://phoenixsaket.github.io/reviews/', text: 'Live demo', icon: 'open_in_new' },
     stack: ['Angular', 'NodeJS', 'Express'],
-    isClientProject: false, image: IMG + 'reviews-welcome.png', warning: 'The live demo\'s backend runs on a free server, so the first load can take a minute.',
+    isClientProject: false, image: IMG + 'reviews-welcome.png', warning: '',
     gallery: [IMG + 'reviews-add-app.png', IMG + 'reviews-add-app-mobile.png', IMG + 'reviews-compare.png', IMG + 'reviews-settings.png', IMG + 'reviews.png'],
     features: [
       'Dashboard of ratings for the iOS and Android apps added',

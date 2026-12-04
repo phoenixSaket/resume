@@ -1,20 +1,18 @@
 <div class="work-container">
-    <h1><span class="green">Projects</span></h1>
+    <h1 role="heading" aria-level="2"><span class="green">Projects</span></h1>
 
     <div class="projects">
-        <div @openClose *ngFor="let project of projects" class="project" [ngClass]="project.size"
-            [routerLink]="['/projects', project.slug]">
+        <div #card *ngFor="let project of projects; let i = index" class="project" [ngClass]="project.size"
+            [style.--reveal-delay.ms]="(i % 4) * 70">
             <div class="title">
                 <img class="logo" *ngIf="project.logo; else monogram" [src]="project.logo" alt="" loading="lazy">
                 <ng-template #monogram><span class="logo monogram" aria-hidden="true">{{project.title.charAt(0)}}</span></ng-template>
-                <h2 class="green"><a class="title-link" [routerLink]="['/projects', project.slug]">{{project.title}}</a></h2>
+                <h2 class="green" role="heading" aria-level="3"><a class="title-link" [routerLink]="['/projects', project.slug]">{{project.title}}</a></h2>
             </div>
             <div class="description-container">
                 <div class="details-inner">
-                    <div class="gray">
-                        {{project.isClientProject ? 'Project done as an employee' : 'Personal Project'}}</div>
-                    <div class="description">{{project.size === 'small' ? project.description :
-                        project.detailedDescription}}</div>
+                    <div class="gray" *ngIf="project.isClientProject">Project done as an employee</div>
+                    <div class="description">{{project.description}}</div>
                 </div>
                 <div class="image-container" *ngIf="project.size !== 'small' && project.image">
                     <img class="image" [src]="project.image" [alt]="project.title" loading="lazy">
@@ -25,9 +23,9 @@
                     <app-tech-icon class="tech-item" *ngFor="let tech of project.stack" [name]="tech"></app-tech-icon>
                 </div>
                 <div class="link">
-                    <a [routerLink]="['/projects', project.slug]" class="no-underline"
-                        [attr.aria-label]="project.title + ' details'">
-                        Details <mat-icon class="open-in-new">north_east</mat-icon></a>
+                    <!-- Decorative: the title link above is the one real link, stretched over the whole card. -->
+                    <span class="details" aria-hidden="true">
+                        Details <mat-icon class="open-in-new">north_east</mat-icon></span>
                 </div>
             </div>
         </div>

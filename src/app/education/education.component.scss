@@ -113,8 +113,8 @@
         fill: var(--accent);
         opacity: 0.2;
         filter: blur(2px) grayscale(1);
-        transition-duration: 300ms;
-        font-family: monospace;
+        transition: opacity 300ms ease, filter 300ms ease;
+        font-family: 'Cabin', sans-serif;
         letter-spacing: 3px;
     }
 }
