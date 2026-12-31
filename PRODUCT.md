@@ -23,15 +23,15 @@ A personal resume and portfolio that shows who Saket is, what he has built and w
 
 ## Positioning
 
-A lead who also builds. He leads teams professionally and, on his own, designs, builds and releases products across web, mobile, desktop and local-AI work (Mac Companion, Receipter, Digital Twin, TokenMeter, Bill Printer, QA Agent, GitHub Grid), with downloadable builds and public source where it exists.
+A lead who also builds. He leads teams professionally and, on his own, designs, builds and releases products across web, mobile, desktop and local-AI work (Mac Companion, Receipter, Digital Twin, TokenMeter, Bill Printer, Inkstead, QA Agent, GitHub Grid), with downloadable builds and public source where it exists.
 
 ## Operating Context
 
-State as of 2026-12-03, after pulling `origin/main` (PR #2 and #3 from the `resume-update-2026-11` branch).
+State as of 2026-12-03 (project list updated 2026-12-31), after pulling `origin/main` (PR #2 and #3 from the `resume-update-2026-11` branch).
 
 - Routes: `/` is a single scrolling page (Home, About, Work, Experience, Education, Contact); `/projects/:slug` is a detail page per project with a screenshot carousel. Unknown paths redirect to `/`.
 - Home: scrambling-letters name animation, a headline, years/months/days of experience counted from 6 Jan 2020, a morphing pair of line-drawing portraits, a Download Resume button (opens the PDF in a new tab) and GitHub and LinkedIn links.
-- Work: 14 projects defined in `src/app/shared/projects.ts` (7 personal products, 3 client projects, 4 older personal projects). Each card has a stack icon row, a cover image and an optional link.
+- Work: 17 projects defined in `src/app/shared/projects.ts` (8 personal products, 2 unofficial Android ports, 3 client projects, 4 older personal projects). Each card has a stack icon row, a cover image and an optional link.
 - Contact: no form. A QR code to the resume PDF plus LinkedIn, email (mailto) and GitHub links. The old mail backend is gone from the code.
 - The resume PDF is hosted separately at `phoenixsaket.github.io/saket-resume/Saket_Verma.pdf` (returned 200 on 2026-12-03).
 - Deploy: GitHub Actions builds on every push to `main` and publishes to GitHub Pages at `https://phoenixsaket.github.io/resume/` (base href `/resume/`). A CI workflow also runs on pull requests. The tracked `docs/` folder is an old build and is no longer how the site is served.
@@ -44,6 +44,9 @@ State as of 2026-12-03, after pulling `origin/main` (PR #2 and #3 from the `resu
 - Current employer, title and location as confirmed by Saket on 2026-12-03: Technical Lead at CitiusTech, Philadelphia, USA. The site says "Technical Lead" on Home, About and Experience (CitiusTech, Oct 2020 to present), and Saket chose to keep that wording. Use "Technical Lead", not "Team Lead".
 - Live demos at `phoenixsaket.github.io/analyzer` and `/reviews` returned 404 on 2026-12-03. Project cards link to the public GitHub repos instead, and the old "live demo's backend" warning was removed from both cards on 2026-12-03.
 - Private repos must never be linked: Receipter, Digital Twin, TokenMeter, GitHubGrid, macCompanion and bill-printer are private. Public download repos: `macCompanion-releases`, `TokenMeter-releases`, `GitHubGrid-releases`, `bill-printer-release`. Public source: `qa-agent-ui`, `qa-agent-backend`, `analyzer`, `reviews`, `farmhouse`, `notes`. All of these returned 200 on 2026-12-03.
+- Added 2026-12-31: `inkstead`, `photocraft-android` and `lightcraft-android` are also private and must not be linked. Their public repos are `inkstead-releases`, `photocraft-android-releases` and `lightcraft-android-releases`.
+- PhotoCraft and LightCraft are unofficial Android ports of open-source apps by the ArtCraft team (`storytold/photocraft`, `storytold/lightcraft`). Always credit the original and never present them as Saket's own apps.
+- Inkstead had no published build on 2026-12-31. When its first release is out, point the link at `releases/latest` and remove the "not out yet" wording.
 - Receipter and Digital Twin have no public link.
 - QA Agent text describes the version pushed to GitHub. Saket's local copy has unpushed features (App Explorer mode) that must not be claimed until pushed.
 - Skills and projects shown must be ones Saket can discuss in an interview.
@@ -57,7 +60,7 @@ State as of 2026-12-03, after pulling `origin/main` (PR #2 and #3 from the `resu
 ## Evidence on Hand
 
 - Work history: CitiusTech (Oct 2020 to present), ScrollRight (Jul to Sep 2020, Software Engineer), PlexusMD (Jan to Jun 2020, Intern Software Engineer). Education: MCA (VJTI, Mumbai, 2017-2020), BCA, HSC, SSC.
-- Screenshots for every personal project (about 50 images in `src/assets/Images/Projects/`), used as covers and in project-page carousels. Client projects (Forgerock Android Integration, Apple Health Kit, Apple Wallet) have no images and no links, and none should be invented.
+- Screenshots for every personal project except the PhotoCraft and LightCraft ports (about 50 images in `src/assets/Images/Projects/`), used as covers and in project-page carousels. Client projects (Forgerock Android Integration, Apple Health Kit, Apple Wallet) have no images and no links, and none should be invented.
 - Client project write-ups mention "multiple client appreciations" but there are no quotes, documents or named clients.
 - `resume-update/` in the working tree holds the earlier prompt and staged images. Most of it has been applied upstream; treat it as working material, not part of the site.
 - Absent, so do not fabricate: client testimonials, metrics for client projects, public demos for Receipter and Digital Twin, client names.

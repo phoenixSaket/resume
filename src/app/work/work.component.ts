@@ -10,7 +10,7 @@ interface ProjectCard extends Project {
 
 /**
  * Tile sizes for the bento grid. With PROJECTS in its current order these fill
- * 4 columns x 6 rows (and 2 columns) with no gaps; recheck if projects are added or reordered.
+ * 4 columns x 7 rows (and 2 columns) with no gaps; recheck if projects are added or reordered.
  */
 const CARD_SIZES: Record<string, CardSize> = {
   'mac-companion': 'large',
@@ -18,6 +18,7 @@ const CARD_SIZES: Record<string, CardSize> = {
   'receipter': 'wide',
   'token-meter': 'wide',
   'bill-printer': 'wide',
+  'inkstead': 'wide',
   'viva-farms': 'wide',
 };
 
