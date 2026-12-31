@@ -14,7 +14,7 @@ describe('PROJECTS', () => {
   it('should never link to a private repository', () => {
     const privateRepos = ['inkstead', 'photocraft-android', 'lightcraft-android', 'macCompanion', 'Receipter',
       'digital_twin', 'TokenMeter', 'GitHubGrid', 'bill-printer'];
-    const links = PROJECTS.flatMap(p => [p.link, p.secondaryLink?.url ?? '']);
+    const links = PROJECTS.flatMap(p => [p.link, p.website ?? '', p.secondaryLink?.url ?? '']);
     for (const repo of privateRepos) {
       const url = `https://github.com/phoenixSaket/${repo}`;
       expect(links.filter(l => l === url || l.startsWith(url + '/'))).toEqual([]);

@@ -22,7 +22,7 @@ export class LatestBuildService {
   /** Never rejects: a failed lookup is "unknown", and the page then links to GitHub instead. */
   async find(source: BuildSource): Promise<LatestBuild> {
     try {
-      return await (source.kind === 'release' ? this.fromRelease(source.repo) : this.fromBranch(source.repo));
+      return await this.fromRelease(source.repo);
     } catch {
       return { status: 'unknown', files: [] };
     }
@@ -38,21 +38,6 @@ export class LatestBuildService {
       status: 'published',
       version: release.tag_name.replace(/^v/, ''),
       files: release.assets.map(a => ({ name: a.name, size: a.size, url: a.browser_download_url })),
-    };
-  }
-
-  /** The files keep one address, so only the version (from the README) and the sizes are looked up. */
-  private async fromBranch(repo: string): Promise<LatestBuild> {
-    const [readme, contents] = await Promise.all([
-      fetch(`https://raw.githubusercontent.com/${repo}/main/README.md`),
-      fetch(`https://api.github.com/repos/${repo}/contents/`),
-    ]);
-    const version = readme.ok ? /\bversion (\d[\w.-]*\w)/i.exec(await readme.text())?.[1] : undefined;
-    const files: { name: string; size: number; download_url: string | null }[] = contents.ok ? await contents.json() : [];
-    return {
-      status: contents.ok ? 'published' : 'unknown',
-      version,
-      files: files.filter(f => f.download_url).map(f => ({ name: f.name, size: f.size, url: f.download_url! })),
     };
   }
 }
