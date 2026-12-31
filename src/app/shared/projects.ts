@@ -15,6 +15,23 @@ export interface ProjectFact {
   value: string;
 }
 
+export interface DownloadFile {
+  /** Button text after "Download", e.g. "DMG" or "APK (64-bit)". */
+  label: string;
+  /** Direct link to the file, so a click starts the download. */
+  url: string;
+  size: string;
+}
+
+/** One platform's files and setup steps, shown in the Download section of the project page. */
+export interface ProjectDownload {
+  platform: string;
+  requires: string;
+  version: string;
+  files: DownloadFile[];
+  steps: string[];
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -37,7 +54,8 @@ export interface Project {
   warning: string;
   features: string[];
   facts: ProjectFact[];
-  install?: string[];
+  /** Builds a visitor can download, one entry per platform. */
+  downloads?: ProjectDownload[];
 }
 
 const IMG = 'assets/Images/Projects/';
@@ -70,9 +88,33 @@ export const PROJECTS: Project[] = [
       { label: 'Network', value: 'Your own Tailscale network' },
       { label: 'Latest release', value: 'v0.5.6 (PKG, DMG, ZIP, APK)' },
     ],
-    install: [
-      'Mac: download the PKG installer, DMG or ZIP from the latest release. The first time, right-click the app and choose Open.',
-      'Android: download the APK and allow installs from the browser or file manager you open it with.',
+    downloads: [
+      {
+        platform: 'macOS', requires: 'macOS 13 or later, and Tailscale', version: '0.5.6',
+        files: [
+          { label: 'PKG', url: 'https://github.com/phoenixSaket/macCompanion-releases/releases/download/v0.5.6/MacCompanion-0.5.6-macOS.pkg', size: '0.7 MB' },
+          { label: 'DMG', url: 'https://github.com/phoenixSaket/macCompanion-releases/releases/download/v0.5.6/MacCompanion-0.5.6-macOS.dmg', size: '0.7 MB' },
+          { label: 'ZIP', url: 'https://github.com/phoenixSaket/macCompanion-releases/releases/download/v0.5.6/MacCompanion-0.5.6-macOS.zip', size: '0.7 MB' },
+        ],
+        steps: [
+          'Install Tailscale on the Mac and sign in.',
+          'Run the PKG installer, or open the DMG and drag the app to Applications.',
+          'The first time, right-click the app and choose Open, because it is not notarized by Apple.',
+          'In the app window, click Turn On for Accessibility and for Screen Recording.',
+        ],
+      },
+      {
+        platform: 'Android', requires: 'Android 8 or newer, and Tailscale', version: '0.5.6',
+        files: [
+          { label: 'APK', url: 'https://github.com/phoenixSaket/macCompanion-releases/releases/download/v0.5.6/MacCompanion-0.5.6-android.apk', size: '9.4 MB' },
+        ],
+        steps: [
+          'Install Tailscale on the tablet or phone and sign in to the same account as the Mac.',
+          'Open the APK and allow installs from your browser or file manager when Android asks.',
+          'On the Mac, choose Pair New Device. In the Android app, tap Scan QR code and scan it.',
+          'Click Allow on the Mac.',
+        ],
+      },
     ],
   },
   {
@@ -149,10 +191,19 @@ export const PROJECTS: Project[] = [
       { label: 'Built with', value: 'Swift, SwiftUI, WidgetKit and Swift Charts' },
       { label: 'Latest release', value: 'v1.0 (DMG, ZIP)' },
     ],
-    install: [
-      'Download the DMG or ZIP from the latest release and drag TokenMeter to Applications.',
-      'The first time, open it, then go to System Settings > Privacy & Security and click Open Anyway.',
-      'Open the app once so macOS registers the widget, then right-click the desktop > Edit Widgets > search TokenMeter.',
+    downloads: [
+      {
+        platform: 'macOS', requires: 'macOS 15 or later', version: '1.0',
+        files: [
+          { label: 'DMG', url: 'https://github.com/phoenixSaket/TokenMeter-releases/releases/download/v1.0/TokenMeter-1.0-macOS.dmg', size: '1.7 MB' },
+          { label: 'ZIP', url: 'https://github.com/phoenixSaket/TokenMeter-releases/releases/download/v1.0/TokenMeter-1.0-macOS.zip', size: '1.2 MB' },
+        ],
+        steps: [
+          'Open the DMG, or unzip the ZIP, and move TokenMeter to Applications.',
+          'Open the app. macOS blocks it the first time because it is not notarized, so go to System Settings > Privacy & Security and click Open Anyway.',
+          'Once the app has opened, right-click the desktop, choose Edit Widgets and search for TokenMeter.',
+        ],
+      },
     ],
   },
   {
@@ -180,10 +231,42 @@ export const PROJECTS: Project[] = [
       { label: 'Releases', value: 'Built by GitHub Actions' },
       { label: 'Latest release', value: 'v1.1.0' },
     ],
-    install: [
-      'Windows: unzip and run bill-printer.exe. If SmartScreen warns, click More info > Run anyway.',
-      'macOS: unzip and move bill-printer.app to Applications, then right-click > Open.',
-      'Linux: extract the tar.gz and run ./bill-printer.',
+    downloads: [
+      {
+        platform: 'Windows', requires: 'Windows 10 or 11, 64-bit', version: '1.1.0',
+        files: [
+          { label: 'ZIP', url: 'https://github.com/phoenixSaket/bill-printer-release/releases/download/v1.1.0/bill-printer-1.1.0-win32-x64.zip', size: '118 MB' },
+        ],
+        steps: [
+          'Unzip the file and run bill-printer.exe.',
+          'If SmartScreen warns, click More info, then Run anyway.',
+          'Set up the shop name, username and password on the first launch.',
+        ],
+      },
+      {
+        platform: 'macOS', requires: 'Apple silicon or Intel', version: '1.1.0',
+        files: [
+          { label: 'Apple silicon', url: 'https://github.com/phoenixSaket/bill-printer-release/releases/download/v1.1.0/bill-printer-1.1.0-darwin-arm64.zip', size: '117 MB' },
+          { label: 'Intel', url: 'https://github.com/phoenixSaket/bill-printer-release/releases/download/v1.1.0/bill-printer-1.1.0-darwin-x64.zip', size: '110 MB' },
+        ],
+        steps: [
+          'Unzip the file and move bill-printer.app to Applications.',
+          'Right-click the app and choose Open.',
+          'If macOS says that the app is damaged, run this in Terminal and open it again: xattr -cr /Applications/bill-printer.app',
+          'Set up the shop name, username and password on the first launch.',
+        ],
+      },
+      {
+        platform: 'Linux', requires: '64-bit (x64)', version: '1.1.0',
+        files: [
+          { label: 'TAR.GZ', url: 'https://github.com/phoenixSaket/bill-printer-release/releases/download/v1.1.0/bill-printer-1.1.0-linux-x64.tar.gz', size: '105 MB' },
+        ],
+        steps: [
+          'Extract it: tar -xzf bill-printer-1.1.0-linux-x64.tar.gz',
+          'Open the bill-printer-linux-x64 folder and run ./bill-printer',
+          'Set up the shop name, username and password on the first launch.',
+        ],
+      },
     ],
   },
   {
@@ -263,10 +346,19 @@ export const PROJECTS: Project[] = [
       { label: 'Built with', value: 'SwiftUI and WidgetKit' },
       { label: 'Latest release', value: 'v1.0 (DMG, ZIP)' },
     ],
-    install: [
-      'Download the DMG or ZIP from the latest release and drag GitHub Grid to Applications.',
-      'The first time, open it, then go to System Settings > Privacy & Security and click Open Anyway.',
-      'Open the app once so macOS registers the widget, then right-click the desktop > Edit Widgets > search GitHub.',
+    downloads: [
+      {
+        platform: 'macOS', requires: 'macOS 14 or later', version: '1.0',
+        files: [
+          { label: 'DMG', url: 'https://github.com/phoenixSaket/GitHubGrid-releases/releases/download/v1.0/GitHubGrid-1.0-macOS.dmg', size: '0.4 MB' },
+          { label: 'ZIP', url: 'https://github.com/phoenixSaket/GitHubGrid-releases/releases/download/v1.0/GitHubGrid-1.0-macOS.zip', size: '0.2 MB' },
+        ],
+        steps: [
+          'Open the DMG, or unzip the ZIP, and move GitHub Grid to Applications.',
+          'Open the app. macOS blocks it the first time because it is not notarized, so go to System Settings > Privacy & Security and click Open Anyway.',
+          'Once the app has opened, right-click the desktop, choose Edit Widgets and search for GitHub.',
+        ],
+      },
     ],
   },
   {
@@ -275,7 +367,7 @@ export const PROJECTS: Project[] = [
     title: 'PhotoCraft for Android',
     description: 'An unofficial Android tablet port of PhotoCraft, the open-source image editor by the ArtCraft team. Works offline, with no login.',
     detailedDescription: 'PhotoCraft is an open-source desktop image editor written in Rust by the ArtCraft team. This port runs its engine and interface on Android tablets. The port adds an Android app shell, a bridge to the Android file picker, touch and stylus handling and crash recovery.',
-    link: 'https://github.com/phoenixSaket/photocraft-android-releases', linkText: 'Download APK', linkIcon: 'save_alt',
+    link: 'https://github.com/phoenixSaket/photocraft-android-releases', linkText: 'GitHub', linkIcon: 'open_in_new',
     secondaryLink: { url: 'https://github.com/storytold/photocraft', text: 'Original project', icon: 'open_in_new' },
     stack: ['Rust', 'Android'],
     isClientProject: false, image: '',
@@ -293,9 +385,20 @@ export const PROJECTS: Project[] = [
       { label: 'Latest version', value: '0.24.6-android.2' },
       { label: 'License', value: 'MIT or Apache-2.0, like the original' },
     ],
-    install: [
-      'Download PhotoCraft-arm64.apk from the GitHub page, or PhotoCraft-32bit.apk for an older 32-bit tablet.',
-      'Open it on the tablet and allow installs from your browser or file manager when Android asks.',
+    downloads: [
+      {
+        platform: 'Android tablets', requires: 'Android 9 or newer', version: '0.24.6-android.2',
+        files: [
+          { label: 'APK (64-bit)', url: 'https://github.com/phoenixSaket/photocraft-android-releases/raw/main/PhotoCraft-arm64.apk', size: '80 MB' },
+          { label: 'APK (32-bit)', url: 'https://github.com/phoenixSaket/photocraft-android-releases/raw/main/PhotoCraft-32bit.apk', size: '72 MB' },
+        ],
+        steps: [
+          'Choose the 64-bit APK for most tablets, or the 32-bit one for an older tablet.',
+          'Open the downloaded file on the tablet.',
+          'If Android asks, allow your browser or file manager to install unknown apps, then tap Install.',
+          'Open PhotoCraft. It works offline and needs no login.',
+        ],
+      },
     ],
   },
   {
@@ -304,7 +407,7 @@ export const PROJECTS: Project[] = [
     title: 'LightCraft for Android',
     description: 'An unofficial Android tablet port of LightCraft, the open-source photo library and editor by the ArtCraft team. Works offline, with no login.',
     detailedDescription: 'LightCraft is an open-source desktop app for organizing and developing photos, written in Rust by the ArtCraft team. This port runs its engine and interface on Android tablets. The port adds an Android app shell, a bridge to the Android file picker, touch and stylus handling and a photo library stored on the device.',
-    link: 'https://github.com/phoenixSaket/lightcraft-android-releases', linkText: 'Download APK', linkIcon: 'save_alt',
+    link: 'https://github.com/phoenixSaket/lightcraft-android-releases', linkText: 'GitHub', linkIcon: 'open_in_new',
     secondaryLink: { url: 'https://github.com/storytold/lightcraft', text: 'Original project', icon: 'open_in_new' },
     stack: ['Rust', 'Android'],
     isClientProject: false, image: '',
@@ -322,9 +425,20 @@ export const PROJECTS: Project[] = [
       { label: 'Latest version', value: '0.24.0' },
       { label: 'License', value: 'MIT or Apache-2.0, like the original' },
     ],
-    install: [
-      'Download LightCraft-arm64.apk from the GitHub page, or LightCraft-32bit.apk for an older 32-bit tablet.',
-      'Open it on the tablet and allow installs from your browser or file manager when Android asks.',
+    downloads: [
+      {
+        platform: 'Android tablets', requires: 'Android 10 or newer', version: '0.24.0',
+        files: [
+          { label: 'APK (64-bit)', url: 'https://github.com/phoenixSaket/lightcraft-android-releases/raw/main/LightCraft-arm64.apk', size: '42 MB' },
+          { label: 'APK (32-bit)', url: 'https://github.com/phoenixSaket/lightcraft-android-releases/raw/main/LightCraft-32bit.apk', size: '40 MB' },
+        ],
+        steps: [
+          'Choose the 64-bit APK for most tablets, or the 32-bit one for an older tablet.',
+          'Open the downloaded file on the tablet.',
+          'If Android asks, allow your browser or file manager to install unknown apps, then tap Install.',
+          'Open LightCraft. It works offline and needs no login.',
+        ],
+      },
     ],
   },
   {
@@ -429,6 +543,19 @@ export const PROJECTS: Project[] = [
       { label: 'Android data', value: 'Scraped from Google Play' },
       { label: 'Frontend', value: 'Angular 14 with Angular Material, ApexCharts and Chart.js' },
       { label: 'Backend', value: 'Node.js and Express' },
+    ],
+    downloads: [
+      {
+        platform: 'Android', requires: 'Android 5 or newer', version: '1.0.0',
+        files: [
+          { label: 'APK', url: 'https://github.com/phoenixSaket/reviews/raw/main/src/assets/apps/reviews-dashboard.apk', size: '5.9 MB' },
+        ],
+        steps: [
+          'Open the downloaded file on the phone or tablet.',
+          'If Android asks, allow your browser or file manager to install unknown apps, then tap Install.',
+          'Open Review Dashboard. It shows the web app, so it needs an internet connection.',
+        ],
+      },
     ],
   },
   {

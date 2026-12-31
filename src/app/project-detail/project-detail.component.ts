@@ -3,6 +3,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { PROJECTS, Project, findProject, projectImages } from '../shared/projects';
+import { ProjectDownloadsComponent } from './project-downloads.component';
 import { SectionScrollService } from '../shared/section-scroll.service';
 
 @Component({
@@ -20,6 +21,8 @@ export class ProjectDetailComponent implements OnDestroy {
   viewerIndex: number | null = null;
   canScrollBack = false;
   canScrollForward = false;
+
+  @ViewChild(ProjectDownloadsComponent) downloadsSection?: ProjectDownloadsComponent;
 
   private track?: ElementRef<HTMLElement>;
   @ViewChild('track') set trackRef(ref: ElementRef<HTMLElement> | undefined) {

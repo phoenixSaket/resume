@@ -15,6 +15,7 @@ import { ContactComponent } from './contact/contact.component';
 import { TechIconComponent } from './shared/tech-icon.component';
 import { MainPageComponent } from './main-page/main-page.component';
 import { ProjectDetailComponent } from './project-detail/project-detail.component';
+import { ProjectDownloadsComponent } from './project-detail/project-downloads.component';
 
 @NgModule({
   declarations: [
@@ -29,6 +30,7 @@ import { ProjectDetailComponent } from './project-detail/project-detail.componen
     TechIconComponent,
     MainPageComponent,
     ProjectDetailComponent,
+    ProjectDownloadsComponent,
   ],
   imports: [
     BrowserModule,

@@ -13,6 +13,9 @@
     <p class="description lead">{{p.description}}</p>
 
     <div class="link" *ngIf="p.link || p.secondaryLink">
+        <button type="button" class="glass-btn" *ngIf="p.downloads?.length" (click)="downloadsSection?.focus()">
+            <mat-icon>save_alt</mat-icon> Download
+        </button>
         <a [href]="p.link" target="_blank" rel="noopener" class="no-underline" *ngIf="p.link">
             {{p.linkText || 'Open'}}
             <mat-icon class="open-in-new">{{p.linkIcon || 'open_in_new'}}</mat-icon></a>
@@ -39,6 +42,8 @@
         </button>
     </section>
 
+    <app-project-downloads *ngIf="p.downloads?.length" [projectTitle]="p.title" [downloads]="p.downloads!"></app-project-downloads>
+
     <div class="grid">
         <div class="column main">
             <section class="card">
@@ -52,13 +57,6 @@
                 <ul class="description list">
                     <li *ngFor="let feature of p.features">{{feature}}</li>
                 </ul>
-            </section>
-
-            <section class="card" *ngIf="p.install?.length">
-                <h2 class="green">Install</h2>
-                <ol class="description list">
-                    <li *ngFor="let step of p.install">{{step}}</li>
-                </ol>
             </section>
         </div>
 
