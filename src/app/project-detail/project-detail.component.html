@@ -13,7 +13,7 @@
     <p class="description lead">{{p.description}}</p>
 
     <div class="link" *ngIf="p.link || p.secondaryLink">
-        <button type="button" class="glass-btn" *ngIf="p.downloads?.length" (click)="downloadsSection?.focus()">
+        <button type="button" class="glass-btn" *ngIf="p.downloads?.length && build?.status !== 'none'" (click)="downloadsSection?.focus()">
             <mat-icon>save_alt</mat-icon> Download
         </button>
         <a [href]="p.link" target="_blank" rel="noopener" class="no-underline" *ngIf="p.link">
@@ -42,7 +42,8 @@
         </button>
     </section>
 
-    <app-project-downloads *ngIf="p.downloads?.length" [projectTitle]="p.title" [downloads]="p.downloads!"></app-project-downloads>
+    <app-project-downloads *ngIf="p.downloads?.length" [projectTitle]="p.title" [downloads]="p.downloads!"
+        [repo]="p.builds?.repo" [build]="build"></app-project-downloads>
 
     <div class="grid">
         <div class="column main">

@@ -16,20 +16,28 @@ export interface ProjectFact {
 }
 
 export interface DownloadFile {
-  /** Button text after "Download", e.g. "DMG" or "APK (64-bit)". */
+  /** Button text, e.g. "DMG" or "APK (64-bit)". */
   label: string;
-  /** Direct link to the file, so a click starts the download. */
-  url: string;
-  size: string;
+  /** End of the file's name, without the version, so it matches the file in any release. */
+  asset: string;
+  /** Only for a file whose address never changes. Others get theirs from the latest release. */
+  url?: string;
 }
 
 /** One platform's files and setup steps, shown in the Download section of the project page. */
 export interface ProjectDownload {
   platform: string;
   requires: string;
-  version: string;
   files: DownloadFile[];
   steps: string[];
+}
+
+/** Public repository whose newest build is looked up when the project page opens. */
+export interface BuildSource {
+  /** "owner/name" on GitHub. */
+  repo: string;
+  /** release = GitHub Releases; branch = files on the main branch, with the version in the README. */
+  kind: 'release' | 'branch';
 }
 
 export interface Project {
@@ -56,6 +64,8 @@ export interface Project {
   facts: ProjectFact[];
   /** Builds a visitor can download, one entry per platform. */
   downloads?: ProjectDownload[];
+  /** Where the newest version comes from. Never write a version number in this file. */
+  builds?: BuildSource;
 }
 
 const IMG = 'assets/Images/Projects/';
@@ -86,15 +96,15 @@ export const PROJECTS: Project[] = [
       { label: 'Mac app', value: 'Swift menu-bar app' },
       { label: 'Android app', value: 'Kotlin with Jetpack Compose' },
       { label: 'Network', value: 'Your own Tailscale network' },
-      { label: 'Latest release', value: 'v0.5.6 (PKG, DMG, ZIP, APK)' },
     ],
+    builds: { repo: 'phoenixSaket/macCompanion-releases', kind: 'release' },
     downloads: [
       {
-        platform: 'macOS', requires: 'macOS 13 or later, and Tailscale', version: '0.5.6',
+        platform: 'macOS', requires: 'macOS 13 or later, and Tailscale',
         files: [
-          { label: 'PKG', url: 'https://github.com/phoenixSaket/macCompanion-releases/releases/download/v0.5.6/MacCompanion-0.5.6-macOS.pkg', size: '0.7 MB' },
-          { label: 'DMG', url: 'https://github.com/phoenixSaket/macCompanion-releases/releases/download/v0.5.6/MacCompanion-0.5.6-macOS.dmg', size: '0.7 MB' },
-          { label: 'ZIP', url: 'https://github.com/phoenixSaket/macCompanion-releases/releases/download/v0.5.6/MacCompanion-0.5.6-macOS.zip', size: '0.7 MB' },
+          { label: 'PKG', asset: '-macOS.pkg' },
+          { label: 'DMG', asset: '-macOS.dmg' },
+          { label: 'ZIP', asset: '-macOS.zip' },
         ],
         steps: [
           'Install Tailscale on the Mac and sign in.',
@@ -104,9 +114,9 @@ export const PROJECTS: Project[] = [
         ],
       },
       {
-        platform: 'Android', requires: 'Android 8 or newer, and Tailscale', version: '0.5.6',
+        platform: 'Android', requires: 'Android 8 or newer, and Tailscale',
         files: [
-          { label: 'APK', url: 'https://github.com/phoenixSaket/macCompanion-releases/releases/download/v0.5.6/MacCompanion-0.5.6-android.apk', size: '9.4 MB' },
+          { label: 'APK', asset: '-android.apk' },
         ],
         steps: [
           'Install Tailscale on the tablet or phone and sign in to the same account as the Mac.',
@@ -189,14 +199,14 @@ export const PROJECTS: Project[] = [
     facts: [
       { label: 'Requires', value: 'macOS 15 or later; Apple silicon recommended; Ollama optional' },
       { label: 'Built with', value: 'Swift, SwiftUI, WidgetKit and Swift Charts' },
-      { label: 'Latest release', value: 'v1.0 (DMG, ZIP)' },
     ],
+    builds: { repo: 'phoenixSaket/TokenMeter-releases', kind: 'release' },
     downloads: [
       {
-        platform: 'macOS', requires: 'macOS 15 or later', version: '1.0',
+        platform: 'macOS', requires: 'macOS 15 or later',
         files: [
-          { label: 'DMG', url: 'https://github.com/phoenixSaket/TokenMeter-releases/releases/download/v1.0/TokenMeter-1.0-macOS.dmg', size: '1.7 MB' },
-          { label: 'ZIP', url: 'https://github.com/phoenixSaket/TokenMeter-releases/releases/download/v1.0/TokenMeter-1.0-macOS.zip', size: '1.2 MB' },
+          { label: 'DMG', asset: '-macOS.dmg' },
+          { label: 'ZIP', asset: '-macOS.zip' },
         ],
         steps: [
           'Open the DMG, or unzip the ZIP, and move TokenMeter to Applications.',
@@ -229,13 +239,13 @@ export const PROJECTS: Project[] = [
       { label: 'Platforms', value: 'Windows 10/11, macOS (Apple silicon and Intel), Linux x64' },
       { label: 'Architecture', value: 'Electron app with an Angular interface, an Express server and SQLite' },
       { label: 'Releases', value: 'Built by GitHub Actions' },
-      { label: 'Latest release', value: 'v1.1.0' },
     ],
+    builds: { repo: 'phoenixSaket/bill-printer-release', kind: 'release' },
     downloads: [
       {
-        platform: 'Windows', requires: 'Windows 10 or 11, 64-bit', version: '1.1.0',
+        platform: 'Windows', requires: 'Windows 10 or 11, 64-bit',
         files: [
-          { label: 'ZIP', url: 'https://github.com/phoenixSaket/bill-printer-release/releases/download/v1.1.0/bill-printer-1.1.0-win32-x64.zip', size: '118 MB' },
+          { label: 'ZIP', asset: '-win32-x64.zip' },
         ],
         steps: [
           'Unzip the file and run bill-printer.exe.',
@@ -244,10 +254,10 @@ export const PROJECTS: Project[] = [
         ],
       },
       {
-        platform: 'macOS', requires: 'Apple silicon or Intel', version: '1.1.0',
+        platform: 'macOS', requires: 'Apple silicon or Intel',
         files: [
-          { label: 'Apple silicon', url: 'https://github.com/phoenixSaket/bill-printer-release/releases/download/v1.1.0/bill-printer-1.1.0-darwin-arm64.zip', size: '117 MB' },
-          { label: 'Intel', url: 'https://github.com/phoenixSaket/bill-printer-release/releases/download/v1.1.0/bill-printer-1.1.0-darwin-x64.zip', size: '110 MB' },
+          { label: 'Apple silicon', asset: '-darwin-arm64.zip' },
+          { label: 'Intel', asset: '-darwin-x64.zip' },
         ],
         steps: [
           'Unzip the file and move bill-printer.app to Applications.',
@@ -257,12 +267,12 @@ export const PROJECTS: Project[] = [
         ],
       },
       {
-        platform: 'Linux', requires: '64-bit (x64)', version: '1.1.0',
+        platform: 'Linux', requires: '64-bit (x64)',
         files: [
-          { label: 'TAR.GZ', url: 'https://github.com/phoenixSaket/bill-printer-release/releases/download/v1.1.0/bill-printer-1.1.0-linux-x64.tar.gz', size: '105 MB' },
+          { label: 'TAR.GZ', asset: '-linux-x64.tar.gz' },
         ],
         steps: [
-          'Extract it: tar -xzf bill-printer-1.1.0-linux-x64.tar.gz',
+          'Extract the file.',
           'Open the bill-printer-linux-x64 folder and run ./bill-printer',
           'Set up the shop name, username and password on the first launch.',
         ],
@@ -279,7 +289,7 @@ export const PROJECTS: Project[] = [
     stack: ['Kotlin', 'Jetpack Compose', 'Android'],
     isClientProject: false, image: IMG + 'inkstead-photo.webp',
     gallery: [IMG + 'inkstead-landing.webp', IMG + 'inkstead-vector.webp', IMG + 'inkstead-layout.webp'],
-    warning: 'The first public build is not out yet. It will appear on the GitHub page.',
+    warning: '',
     features: [
       'Pixel: selections, content-aware removal, clone, paint, dodge, burn, blur and sharpen brushes, and masks',
       'Vector: pen and node tools, combined shapes, gradients, blend modes and shadows',
@@ -294,8 +304,21 @@ export const PROJECTS: Project[] = [
       { label: 'Platform', value: 'Android 8 or newer, designed for tablets' },
       { label: 'Built with', value: 'Kotlin, Jetpack Compose and Material 3' },
       { label: 'PDF library', value: 'PdfBox-Android (Apache 2.0)' },
-      { label: 'Status', value: 'v0.4.0 in development, no public build yet' },
       { label: 'Source', value: 'Private repository' },
+    ],
+    builds: { repo: 'phoenixSaket/inkstead-releases', kind: 'release' },
+    downloads: [
+      {
+        platform: 'Android tablets', requires: 'Android 8 or newer',
+        files: [
+          { label: 'APK', asset: '.apk' },
+        ],
+        steps: [
+          'Open the downloaded file on the tablet.',
+          'If Android asks, allow your browser to install apps, then tap Install.',
+          'Open Inkstead. It needs no account, and it tells you when a new version is out.',
+        ],
+      },
     ],
   },
   {
@@ -344,14 +367,14 @@ export const PROJECTS: Project[] = [
     facts: [
       { label: 'Requires', value: 'macOS 14 or later' },
       { label: 'Built with', value: 'SwiftUI and WidgetKit' },
-      { label: 'Latest release', value: 'v1.0 (DMG, ZIP)' },
     ],
+    builds: { repo: 'phoenixSaket/GitHubGrid-releases', kind: 'release' },
     downloads: [
       {
-        platform: 'macOS', requires: 'macOS 14 or later', version: '1.0',
+        platform: 'macOS', requires: 'macOS 14 or later',
         files: [
-          { label: 'DMG', url: 'https://github.com/phoenixSaket/GitHubGrid-releases/releases/download/v1.0/GitHubGrid-1.0-macOS.dmg', size: '0.4 MB' },
-          { label: 'ZIP', url: 'https://github.com/phoenixSaket/GitHubGrid-releases/releases/download/v1.0/GitHubGrid-1.0-macOS.zip', size: '0.2 MB' },
+          { label: 'DMG', asset: '-macOS.dmg' },
+          { label: 'ZIP', asset: '-macOS.zip' },
         ],
         steps: [
           'Open the DMG, or unzip the ZIP, and move GitHub Grid to Applications.',
@@ -382,15 +405,15 @@ export const PROJECTS: Project[] = [
     facts: [
       { label: 'Role', value: 'Android port; the original app is by the ArtCraft team' },
       { label: 'Requires', value: 'Android 9 or newer, 64-bit or 32-bit ARM' },
-      { label: 'Latest version', value: '0.24.6-android.2' },
       { label: 'License', value: 'MIT or Apache-2.0, like the original' },
     ],
+    builds: { repo: 'phoenixSaket/photocraft-android-releases', kind: 'branch' },
     downloads: [
       {
-        platform: 'Android tablets', requires: 'Android 9 or newer', version: '0.24.6-android.2',
+        platform: 'Android tablets', requires: 'Android 9 or newer',
         files: [
-          { label: 'APK (64-bit)', url: 'https://github.com/phoenixSaket/photocraft-android-releases/raw/main/PhotoCraft-arm64.apk', size: '80 MB' },
-          { label: 'APK (32-bit)', url: 'https://github.com/phoenixSaket/photocraft-android-releases/raw/main/PhotoCraft-32bit.apk', size: '72 MB' },
+          { label: 'APK (64-bit)', asset: 'PhotoCraft-arm64.apk', url: 'https://github.com/phoenixSaket/photocraft-android-releases/raw/main/PhotoCraft-arm64.apk' },
+          { label: 'APK (32-bit)', asset: 'PhotoCraft-32bit.apk', url: 'https://github.com/phoenixSaket/photocraft-android-releases/raw/main/PhotoCraft-32bit.apk' },
         ],
         steps: [
           'Choose the 64-bit APK for most tablets, or the 32-bit one for an older tablet.',
@@ -422,15 +445,15 @@ export const PROJECTS: Project[] = [
     facts: [
       { label: 'Role', value: 'Android port; the original app is by the ArtCraft team' },
       { label: 'Requires', value: 'Android 10 or newer, 64-bit or 32-bit ARM' },
-      { label: 'Latest version', value: '0.24.0' },
       { label: 'License', value: 'MIT or Apache-2.0, like the original' },
     ],
+    builds: { repo: 'phoenixSaket/lightcraft-android-releases', kind: 'branch' },
     downloads: [
       {
-        platform: 'Android tablets', requires: 'Android 10 or newer', version: '0.24.0',
+        platform: 'Android tablets', requires: 'Android 10 or newer',
         files: [
-          { label: 'APK (64-bit)', url: 'https://github.com/phoenixSaket/lightcraft-android-releases/raw/main/LightCraft-arm64.apk', size: '42 MB' },
-          { label: 'APK (32-bit)', url: 'https://github.com/phoenixSaket/lightcraft-android-releases/raw/main/LightCraft-32bit.apk', size: '40 MB' },
+          { label: 'APK (64-bit)', asset: 'LightCraft-arm64.apk', url: 'https://github.com/phoenixSaket/lightcraft-android-releases/raw/main/LightCraft-arm64.apk' },
+          { label: 'APK (32-bit)', asset: 'LightCraft-32bit.apk', url: 'https://github.com/phoenixSaket/lightcraft-android-releases/raw/main/LightCraft-32bit.apk' },
         ],
         steps: [
           'Choose the 64-bit APK for most tablets, or the 32-bit one for an older tablet.',
@@ -546,9 +569,9 @@ export const PROJECTS: Project[] = [
     ],
     downloads: [
       {
-        platform: 'Android', requires: 'Android 5 or newer', version: '1.0.0',
+        platform: 'Android', requires: 'Android 5 or newer',
         files: [
-          { label: 'APK', url: 'https://github.com/phoenixSaket/reviews/raw/main/src/assets/apps/reviews-dashboard.apk', size: '5.9 MB' },
+          { label: 'APK', asset: 'reviews-dashboard.apk', url: 'https://github.com/phoenixSaket/reviews/raw/main/src/assets/apps/reviews-dashboard.apk' },
         ],
         steps: [
           'Open the downloaded file on the phone or tablet.',

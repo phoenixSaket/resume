@@ -8,6 +8,7 @@ import { convertToParamMap } from '@angular/router';
 import { ProjectDetailComponent } from './project-detail.component';
 import { ProjectDownloadsComponent } from './project-downloads.component';
 import { TechIconComponent } from '../shared/tech-icon.component';
+import { LatestBuild, LatestBuildService } from '../shared/latest-build.service';
 import { findProject } from '../shared/projects';
 
 describe('ProjectDetailComponent', () => {
@@ -15,9 +16,11 @@ describe('ProjectDetailComponent', () => {
   let fixture: ComponentFixture<ProjectDetailComponent>;
   let router: Router;
   let titleService: jasmine.SpyObj<Title>;
+  let build: LatestBuild;
   let paramMap: BehaviorSubject<import('@angular/router').ParamMap>;
 
   beforeEach(async () => {
+    build = { status: 'unknown', files: [] };
     paramMap = new BehaviorSubject(convertToParamMap({ slug: 'mac-companion' }));
     titleService = jasmine.createSpyObj<Title>('Title', ['getTitle', 'setTitle']);
     titleService.getTitle.and.returnValue('Original Title');
@@ -28,6 +31,7 @@ describe('ProjectDetailComponent', () => {
       providers: [
         { provide: ActivatedRoute, useValue: { paramMap } },
         { provide: Title, useValue: titleService },
+        { provide: LatestBuildService, useValue: { find: async () => build } },
       ],
     }).compileComponents();
   });
@@ -72,18 +76,30 @@ describe('ProjectDetailComponent', () => {
     expect(fixture.nativeElement.querySelector('.carousel')).toBeNull();
   });
 
-  it('should show a Download section with platforms, file links and steps', () => {
-    const platforms = Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.platform'));
-    expect(platforms.map(p => p.querySelector('h3')!.textContent)).toEqual(['macOS', 'Android']);
-    const urls = findProject('mac-companion')!.downloads!.flatMap(d => d.files.map(f => f.url));
-    const links = Array.from<HTMLAnchorElement>(fixture.nativeElement.querySelectorAll('.files a'));
-    expect(links.map(a => a.href)).toEqual(urls);
-    expect(platforms.every(p => p.querySelectorAll('li').length > 0)).toBeTrue();
+  const open = async (slug: string, latest: LatestBuild) => {
+    build = latest;
+    paramMap.next(convertToParamMap({ slug }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+  };
+  const fileLinks = () => Array.from<HTMLAnchorElement>(fixture.nativeElement.querySelectorAll('.files a')).map(a => a.href);
+
+  it('should link each platform to its file in the latest release', async () => {
+    const file = (name: string) => ({ name, size: 1048576, url: `https://example.test/${name}` });
+    await open('mac-companion', { status: 'published', version: '9.9.9', files: ['A-9.9.9-macOS.zip', 'A-9.9.9-macOS.dmg',
+      'A-9.9.9-android.apk', 'A-9.9.9-macOS.pkg'].map(file) });
+    expect(fileLinks().map(u => u.split('.').pop())).toEqual(['pkg', 'dmg', 'zip', 'apk']);
+    expect(fixture.nativeElement.querySelector('.platform').textContent).toContain('Version 9.9.9');
   });
 
-  it('should not show a Download section for a project with no builds', () => {
-    paramMap.next(convertToParamMap({ slug: 'inkstead' }));
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.downloads')).toBeNull();
+  it('should link to the latest release page when GitHub cannot be asked', async () => {
+    await open('mac-companion', { status: 'unknown', files: [] });
+    expect(new Set(fileLinks())).toEqual(new Set(['https://github.com/phoenixSaket/macCompanion-releases/releases/latest']));
+  });
+
+  it('should offer no file until the first build is published', async () => {
+    await open('inkstead', { status: 'none', files: [] });
+    expect(fileLinks()).toEqual([]);
+    expect(fixture.nativeElement.querySelector('.downloads').textContent).toContain('not out yet');
   });
 });

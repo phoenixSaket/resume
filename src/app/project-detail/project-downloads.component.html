@@ -1,13 +1,15 @@
 <section class="downloads" #section tabindex="-1" aria-labelledby="downloads-title">
     <h2 class="green" id="downloads-title">Download</h2>
+    <p class="requires" *ngIf="build?.status === 'none'; else tiles">The first public build is not out yet. It will appear here when it is released.</p>
+    <ng-template #tiles>
     <div class="platforms">
         <div class="platform" *ngFor="let d of downloads">
             <h3>{{d.platform}}</h3>
-            <div class="requires">Version {{d.version}}. Requires {{d.requires}}.</div>
+            <div class="requires"><ng-container *ngIf="build?.version">Version {{build?.version}}. </ng-container>Requires {{d.requires}}.</div>
             <div class="files">
-                <a class="glass-btn" *ngFor="let file of d.files" [href]="file.url" rel="noopener"
-                    [attr.aria-label]="'Download ' + projectTitle + ' for ' + d.platform + ', ' + file.label + ', ' + file.size">
-                    <mat-icon>save_alt</mat-icon> {{file.label}} <span class="size">{{file.size}}</span>
+                <a class="glass-btn" *ngFor="let file of d.files" [href]="url(file)" rel="noopener"
+                    [attr.aria-label]="'Download ' + projectTitle + ' for ' + d.platform + ', ' + file.label + (size(file) ? ', ' + size(file) : '')">
+                    <mat-icon>save_alt</mat-icon> {{file.label}} <span class="size" *ngIf="size(file) as s">{{s}}</span>
                 </a>
             </div>
             <ol>
@@ -15,4 +17,5 @@
             </ol>
         </div>
     </div>
+    </ng-template>
 </section>
