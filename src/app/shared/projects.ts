@@ -286,6 +286,7 @@ export const PROJECTS: Project[] = [
     description: 'An offline editor for Android tablets that handles photos, vector art, page layouts and PDFs in one app, with no account.',
     detailedDescription: 'A Kotlin and Jetpack Compose app where every project opens in the same editor, with a Vector, Pixel and Layout switch that changes the tools and not the document. Its core editing logic is pure Kotlin with unit tests, and one renderer draws the screen, thumbnails and exports. Content-aware removal runs on the device, and PDF edits replace only the text that changes. The only network call is a check for a newer version.',
     link: 'https://github.com/phoenixSaket/inkstead-releases', linkText: 'GitHub', linkIcon: 'open_in_new',
+    secondaryLink: { url: 'https://phoenixsaket.github.io/inkstead-releases/', text: 'Website', icon: 'open_in_new' },
     stack: ['Kotlin', 'Jetpack Compose', 'Android'],
     isClientProject: false, image: IMG + 'inkstead-photo.webp',
     gallery: [IMG + 'inkstead-landing.webp', IMG + 'inkstead-vector.webp', IMG + 'inkstead-layout.webp'],
