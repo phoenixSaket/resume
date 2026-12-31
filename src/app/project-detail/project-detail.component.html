@@ -12,13 +12,16 @@
     <div class="gray">{{p.isClientProject ? 'Project done as an employee' : 'Personal Project'}}</div>
     <p class="description lead">{{p.description}}</p>
 
-    <div class="link" *ngIf="p.link || p.secondaryLink">
+    <div class="link" *ngIf="p.link || p.website || p.secondaryLink">
         <button type="button" class="glass-btn" *ngIf="p.downloads?.length && build?.status !== 'none'" (click)="downloadsSection?.focus()">
             <mat-icon>save_alt</mat-icon> Download
         </button>
         <a [href]="p.link" target="_blank" rel="noopener" class="no-underline" *ngIf="p.link">
             {{p.linkText || 'Open'}}
             <mat-icon class="open-in-new">{{p.linkIcon || 'open_in_new'}}</mat-icon></a>
+        <a *ngIf="p.website" [href]="p.website" target="_blank" rel="noopener" class="no-underline">
+            Website
+            <mat-icon class="open-in-new">open_in_new</mat-icon></a>
         <a *ngIf="p.secondaryLink as l" [href]="l.url" target="_blank" rel="noopener" class="no-underline">
             {{l.text}}
             <mat-icon class="open-in-new">{{l.icon}}</mat-icon></a>

@@ -34,10 +34,8 @@ export interface ProjectDownload {
 
 /** Public repository whose newest build is looked up when the project page opens. */
 export interface BuildSource {
-  /** "owner/name" on GitHub. */
+  /** "owner/name" on GitHub, with its builds in GitHub Releases. */
   repo: string;
-  /** release = GitHub Releases; branch = files on the main branch, with the version in the README. */
-  kind: 'release' | 'branch';
 }
 
 export interface Project {
@@ -49,7 +47,9 @@ export interface Project {
   link: string;
   linkText?: string;
   linkIcon?: string;
-  /** Optional second link, e.g. a backend repo. */
+  /** The project's own public page, shown as "Website". */
+  website?: string;
+  /** Optional extra link, e.g. a backend repo or the original of a port. */
   secondaryLink?: ProjectLink;
   stack: string[];
   isClientProject: boolean;
@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
       { label: 'Android app', value: 'Kotlin with Jetpack Compose' },
       { label: 'Network', value: 'Your own Tailscale network' },
     ],
-    builds: { repo: 'phoenixSaket/macCompanion-releases', kind: 'release' },
+    builds: { repo: 'phoenixSaket/macCompanion-releases' },
     downloads: [
       {
         platform: 'macOS', requires: 'macOS 13 or later, and Tailscale',
@@ -200,7 +200,7 @@ export const PROJECTS: Project[] = [
       { label: 'Requires', value: 'macOS 15 or later; Apple silicon recommended; Ollama optional' },
       { label: 'Built with', value: 'Swift, SwiftUI, WidgetKit and Swift Charts' },
     ],
-    builds: { repo: 'phoenixSaket/TokenMeter-releases', kind: 'release' },
+    builds: { repo: 'phoenixSaket/TokenMeter-releases' },
     downloads: [
       {
         platform: 'macOS', requires: 'macOS 15 or later',
@@ -240,7 +240,7 @@ export const PROJECTS: Project[] = [
       { label: 'Architecture', value: 'Electron app with an Angular interface, an Express server and SQLite' },
       { label: 'Releases', value: 'Built by GitHub Actions' },
     ],
-    builds: { repo: 'phoenixSaket/bill-printer-release', kind: 'release' },
+    builds: { repo: 'phoenixSaket/bill-printer-release' },
     downloads: [
       {
         platform: 'Windows', requires: 'Windows 10 or 11, 64-bit',
@@ -286,7 +286,7 @@ export const PROJECTS: Project[] = [
     description: 'An offline editor for Android tablets that handles photos, vector art, page layouts and PDFs in one app, with no account.',
     detailedDescription: 'A Kotlin and Jetpack Compose app where every project opens in the same editor, with a Vector, Pixel and Layout switch that changes the tools and not the document. Its core editing logic is pure Kotlin with unit tests, and one renderer draws the screen, thumbnails and exports. Content-aware removal runs on the device, and PDF edits replace only the text that changes. The only network call is a check for a newer version.',
     link: 'https://github.com/phoenixSaket/inkstead-releases', linkText: 'GitHub', linkIcon: 'open_in_new',
-    secondaryLink: { url: 'https://phoenixsaket.github.io/inkstead-releases/', text: 'Website', icon: 'open_in_new' },
+    website: 'https://phoenixsaket.github.io/inkstead-releases/',
     stack: ['Kotlin', 'Jetpack Compose', 'Android'],
     isClientProject: false, image: IMG + 'inkstead-photo.webp',
     gallery: [IMG + 'inkstead-landing.webp', IMG + 'inkstead-vector.webp', IMG + 'inkstead-layout.webp'],
@@ -307,7 +307,7 @@ export const PROJECTS: Project[] = [
       { label: 'PDF library', value: 'PdfBox-Android (Apache 2.0)' },
       { label: 'Source', value: 'Private repository' },
     ],
-    builds: { repo: 'phoenixSaket/inkstead-releases', kind: 'release' },
+    builds: { repo: 'phoenixSaket/inkstead-releases' },
     downloads: [
       {
         platform: 'Android tablets', requires: 'Android 8 or newer',
@@ -369,7 +369,7 @@ export const PROJECTS: Project[] = [
       { label: 'Requires', value: 'macOS 14 or later' },
       { label: 'Built with', value: 'SwiftUI and WidgetKit' },
     ],
-    builds: { repo: 'phoenixSaket/GitHubGrid-releases', kind: 'release' },
+    builds: { repo: 'phoenixSaket/GitHubGrid-releases' },
     downloads: [
       {
         platform: 'macOS', requires: 'macOS 14 or later',
@@ -392,6 +392,7 @@ export const PROJECTS: Project[] = [
     description: 'An unofficial Android tablet port of PhotoCraft, the open-source image editor by the ArtCraft team. Works offline, with no login.',
     detailedDescription: 'PhotoCraft is an open-source desktop image editor written in Rust by the ArtCraft team. This port runs its engine and interface on Android tablets. The port adds an Android app shell, a bridge to the Android file picker, touch and stylus handling and crash recovery.',
     link: 'https://github.com/phoenixSaket/photocraft-android-releases', linkText: 'GitHub', linkIcon: 'open_in_new',
+    website: 'https://phoenixsaket.github.io/photocraft-android-releases/',
     secondaryLink: { url: 'https://github.com/storytold/photocraft', text: 'Original project', icon: 'open_in_new' },
     stack: ['Rust', 'Android'],
     isClientProject: false, image: '',
@@ -402,19 +403,20 @@ export const PROJECTS: Project[] = [
       'Larger touch targets, and stylus pressure kept separate from finger touch',
       'Autosaves for recovery if Android closes the app in the background',
       'Works offline, with no login',
+      'Tells you when a new version is out',
     ],
     facts: [
       { label: 'Role', value: 'Android port; the original app is by the ArtCraft team' },
       { label: 'Requires', value: 'Android 9 or newer, 64-bit or 32-bit ARM' },
       { label: 'License', value: 'MIT or Apache-2.0, like the original' },
     ],
-    builds: { repo: 'phoenixSaket/photocraft-android-releases', kind: 'branch' },
+    builds: { repo: 'phoenixSaket/photocraft-android-releases' },
     downloads: [
       {
         platform: 'Android tablets', requires: 'Android 9 or newer',
         files: [
-          { label: 'APK (64-bit)', asset: 'PhotoCraft-arm64.apk', url: 'https://github.com/phoenixSaket/photocraft-android-releases/raw/main/PhotoCraft-arm64.apk' },
-          { label: 'APK (32-bit)', asset: 'PhotoCraft-32bit.apk', url: 'https://github.com/phoenixSaket/photocraft-android-releases/raw/main/PhotoCraft-32bit.apk' },
+          { label: 'APK (64-bit)', asset: 'PhotoCraft-arm64.apk' },
+          { label: 'APK (32-bit)', asset: 'PhotoCraft-32bit.apk' },
         ],
         steps: [
           'Choose the 64-bit APK for most tablets, or the 32-bit one for an older tablet.',
@@ -432,6 +434,7 @@ export const PROJECTS: Project[] = [
     description: 'An unofficial Android tablet port of LightCraft, the open-source photo library and editor by the ArtCraft team. Works offline, with no login.',
     detailedDescription: 'LightCraft is an open-source desktop app for organizing and developing photos, written in Rust by the ArtCraft team. This port runs its engine and interface on Android tablets. The port adds an Android app shell, a bridge to the Android file picker, touch and stylus handling and a photo library stored on the device.',
     link: 'https://github.com/phoenixSaket/lightcraft-android-releases', linkText: 'GitHub', linkIcon: 'open_in_new',
+    website: 'https://phoenixsaket.github.io/lightcraft-android-releases/',
     secondaryLink: { url: 'https://github.com/storytold/lightcraft', text: 'Original project', icon: 'open_in_new' },
     stack: ['Rust', 'Android'],
     isClientProject: false, image: '',
@@ -442,19 +445,20 @@ export const PROJECTS: Project[] = [
       'Stylus pressure kept separate from finger touch',
       'Optional GPU processing that switches itself off after a crash at start',
       'Works offline, with no login',
+      'Tells you when a new version is out',
     ],
     facts: [
       { label: 'Role', value: 'Android port; the original app is by the ArtCraft team' },
       { label: 'Requires', value: 'Android 10 or newer, 64-bit or 32-bit ARM' },
       { label: 'License', value: 'MIT or Apache-2.0, like the original' },
     ],
-    builds: { repo: 'phoenixSaket/lightcraft-android-releases', kind: 'branch' },
+    builds: { repo: 'phoenixSaket/lightcraft-android-releases' },
     downloads: [
       {
         platform: 'Android tablets', requires: 'Android 10 or newer',
         files: [
-          { label: 'APK (64-bit)', asset: 'LightCraft-arm64.apk', url: 'https://github.com/phoenixSaket/lightcraft-android-releases/raw/main/LightCraft-arm64.apk' },
-          { label: 'APK (32-bit)', asset: 'LightCraft-32bit.apk', url: 'https://github.com/phoenixSaket/lightcraft-android-releases/raw/main/LightCraft-32bit.apk' },
+          { label: 'APK (64-bit)', asset: 'LightCraft-arm64.apk' },
+          { label: 'APK (32-bit)', asset: 'LightCraft-32bit.apk' },
         ],
         steps: [
           'Choose the 64-bit APK for most tablets, or the 32-bit one for an older tablet.',
