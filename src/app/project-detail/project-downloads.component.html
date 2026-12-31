@@ -1,0 +1,18 @@
+<section class="downloads" #section tabindex="-1" aria-labelledby="downloads-title">
+    <h2 class="green" id="downloads-title">Download</h2>
+    <div class="platforms">
+        <div class="platform" *ngFor="let d of downloads">
+            <h3>{{d.platform}}</h3>
+            <div class="requires">Version {{d.version}}. Requires {{d.requires}}.</div>
+            <div class="files">
+                <a class="glass-btn" *ngFor="let file of d.files" [href]="file.url" rel="noopener"
+                    [attr.aria-label]="'Download ' + projectTitle + ' for ' + d.platform + ', ' + file.label + ', ' + file.size">
+                    <mat-icon>save_alt</mat-icon> {{file.label}} <span class="size">{{file.size}}</span>
+                </a>
+            </div>
+            <ol>
+                <li *ngFor="let step of d.steps">{{step}}</li>
+            </ol>
+        </div>
+    </div>
+</section>

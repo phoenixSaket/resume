@@ -29,4 +29,18 @@ describe('PROJECTS', () => {
       expect(port?.secondaryLink?.url).toBe(`https://github.com/storytold/${slug}`);
     }
   });
+
+  it('should give every download a platform, requirements, setup steps and direct file links', () => {
+    const withDownloads = PROJECTS.filter(p => p.downloads?.length);
+    expect(withDownloads.map(p => p.slug)).toEqual(['mac-companion', 'token-meter', 'bill-printer', 'github-grid',
+      'photocraft', 'lightcraft', 'reviews-dashboard']);
+    for (const d of withDownloads.flatMap(p => p.downloads!)) {
+      expect(d.platform && d.requires && d.version).toBeTruthy();
+      expect(d.steps.length).toBeGreaterThan(0);
+      expect(d.files.length).toBeGreaterThan(0);
+      for (const file of d.files) {
+        expect(file.url).toMatch(/^https:\/\/github\.com\/phoenixSaket\/.+\.(apk|dmg|pkg|zip|tar\.gz)$/);
+      }
+    }
+  });
 });

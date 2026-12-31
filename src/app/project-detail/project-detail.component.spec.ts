@@ -6,6 +6,7 @@ import { Title } from '@angular/platform-browser';
 import { BehaviorSubject } from 'rxjs';
 import { convertToParamMap } from '@angular/router';
 import { ProjectDetailComponent } from './project-detail.component';
+import { ProjectDownloadsComponent } from './project-downloads.component';
 import { TechIconComponent } from '../shared/tech-icon.component';
 import { findProject } from '../shared/projects';
 
@@ -22,7 +23,7 @@ describe('ProjectDetailComponent', () => {
     titleService.getTitle.and.returnValue('Original Title');
 
     await TestBed.configureTestingModule({
-      declarations: [ProjectDetailComponent, TechIconComponent],
+      declarations: [ProjectDetailComponent, ProjectDownloadsComponent, TechIconComponent],
       imports: [RouterTestingModule, MatIconModule],
       providers: [
         { provide: ActivatedRoute, useValue: { paramMap } },
@@ -69,5 +70,20 @@ describe('ProjectDetailComponent', () => {
     paramMap.next(convertToParamMap({ slug: 'forgerock-android' }));
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.carousel')).toBeNull();
+  });
+
+  it('should show a Download section with platforms, file links and steps', () => {
+    const platforms = Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.platform'));
+    expect(platforms.map(p => p.querySelector('h3')!.textContent)).toEqual(['macOS', 'Android']);
+    const urls = findProject('mac-companion')!.downloads!.flatMap(d => d.files.map(f => f.url));
+    const links = Array.from<HTMLAnchorElement>(fixture.nativeElement.querySelectorAll('.files a'));
+    expect(links.map(a => a.href)).toEqual(urls);
+    expect(platforms.every(p => p.querySelectorAll('li').length > 0)).toBeTrue();
+  });
+
+  it('should not show a Download section for a project with no builds', () => {
+    paramMap.next(convertToParamMap({ slug: 'inkstead' }));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.downloads')).toBeNull();
   });
 });
