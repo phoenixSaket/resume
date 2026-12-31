@@ -30,17 +30,16 @@ describe('PROJECTS', () => {
     }
   });
 
-  it('should give every download a platform, requirements, setup steps and direct file links', () => {
-    const withDownloads = PROJECTS.filter(p => p.downloads?.length);
-    expect(withDownloads.map(p => p.slug)).toEqual(['mac-companion', 'token-meter', 'bill-printer', 'github-grid',
-      'photocraft', 'lightcraft', 'reviews-dashboard']);
-    for (const d of withDownloads.flatMap(p => p.downloads!)) {
-      expect(d.platform && d.requires && d.version).toBeTruthy();
-      expect(d.steps.length).toBeGreaterThan(0);
-      expect(d.files.length).toBeGreaterThan(0);
-      for (const file of d.files) {
-        expect(file.url).toMatch(/^https:\/\/github\.com\/phoenixSaket\/.+\.(apk|dmg|pkg|zip|tar\.gz)$/);
+  it('should give every download requirements, steps and a way to find its newest file', () => {
+    for (const p of PROJECTS.filter(p => p.downloads)) {
+      for (const d of p.downloads!) {
+        expect(d.platform && d.requires && d.steps.length && d.files.length).toBeTruthy();
+        expect(d.files.every(f => f.url || p.builds)).withContext(p.slug).toBeTrue();
       }
     }
+  });
+
+  it('should not name a version in a download, so a new release needs no change here', () => {
+    expect(JSON.stringify(PROJECTS.map(p => p.downloads ?? []))).not.toMatch(/releases\/download|\d+\.\d+/);
   });
 });

@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { PROJECTS, Project, findProject, projectImages } from '../shared/projects';
 import { ProjectDownloadsComponent } from './project-downloads.component';
+import { LatestBuild, LatestBuildService } from '../shared/latest-build.service';
 import { SectionScrollService } from '../shared/section-scroll.service';
 
 @Component({
@@ -16,6 +17,8 @@ export class ProjectDetailComponent implements OnDestroy {
   previous?: Project;
   next?: Project;
   images: string[] = [];
+  /** The newest published build; undefined until GitHub answers. */
+  build?: LatestBuild;
 
   /** Index of the screenshot open in the full-screen viewer, or null when it is closed. */
   viewerIndex: number | null = null;
@@ -34,7 +37,8 @@ export class ProjectDetailComponent implements OnDestroy {
   private readonly defaultTitle: string;
   private readonly sub: Subscription;
 
-  constructor(route: ActivatedRoute, private router: Router, private title: Title, private sections: SectionScrollService) {
+  constructor(route: ActivatedRoute, private router: Router, private title: Title, private sections: SectionScrollService,
+    private latestBuild: LatestBuildService) {
     this.defaultTitle = title.getTitle();
     this.sub = route.paramMap.subscribe(params => this.load(params.get('slug')));
   }
@@ -50,9 +54,18 @@ export class ProjectDetailComponent implements OnDestroy {
     this.previous = PROJECTS[i - 1];
     this.next = PROJECTS[i + 1];
     this.images = projectImages(project);
+    this.loadBuild(project);
     this.viewerIndex = null;
     this.track?.nativeElement.scrollTo({ left: 0 });
     this.title.setTitle(`${project.title} | ${this.defaultTitle}`);
+  }
+
+  private async loadBuild(project: Project) {
+    this.build = undefined;
+    if (!project.builds) return;
+    const build = await this.latestBuild.find(project.builds);
+    // The visitor may have moved on to another project while GitHub was answering.
+    if (this.project === project) this.build = build;
   }
 
   backToWork() {
